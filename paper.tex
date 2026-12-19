@@ -1,0 +1,323 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathptmx,tgtermes}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=27mm,footskip=13mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{172C40}
+\definecolor{teal}{HTML}{006A63}
+\definecolor{muted}{HTML}{4C6172}
+\usepackage[colorlinks,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Prescribing limit sets of periodic functions},
+pdfauthor={Letian Cheng},pdfsubject={The second question in Steinhaus's Scottish Book Problem 162}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{teal!55}\leaders\hrule height\footrulewidth\hfill}}
+\fancyfoot[L]{\small\color{muted}Letian Cheng\quad\textperiodcentered\quad Periodic functions}
+\fancyfoot[R]{\small\color{ink}Scottish Book 162\qquad\textbf{\thepage}}
+\linespread{1.19}
+\setlength{\parskip}{5.4pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\sect}[2]{\par\phantomsection\addcontentsline{toc}{section}{#1. #2}%
+\noindent{\large\bfseries\color{ink}#1\enspace #2}\par\nobreak}
+\newcommand{\head}[1]{\par\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=2.4em\hangafter=1\makebox[2.4em][l]{\color{teal}#1}#2}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\qedend}{\unskip\nobreak\hfill$\square$}
+\newcommand{\project}{https://github.com/LetianCheng-Math/steinhaus-scottish-book-162}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\begin{center}
+{\small\bfseries\color{teal} SCOTTISH BOOK\quad / \quad PROBLEM 162\quad / \quad SECOND QUESTION\par}
+\vspace{8pt}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Prescribing limit sets of periodic functions\par}
+\vspace{5pt}
+{\large Letian Cheng\par}
+\vspace{3pt}
+{\small\color{muted} Research draft \enspace$\cdot$\enspace 19 December 2026\par}
+\end{center}
+\noindent{\color{teal}\rule{\linewidth}{0.6pt}}
+\par\noindent
+\textbf{Abstract.}
+Steinhaus asked whether a uniformly bounded sequence of real measurable functions
+with respective periods $1/n$ must have almost everywhere constant upper
+and lower limits. We give a negative answer. Any measurable subset of the
+circle agrees almost everywhere with the limsup of sets of these periods.
+For functions into a compact metric space we characterize the possible
+pointwise cluster sets. They must have a common point after a null set of inputs is discarded,
+and this condition suffices.
+The proof uses the Chinese remainder theorem to make the unwanted translates
+of many small sets overlap.
+
+\medskip
+\sect{1}{The question and the answer}
+On 3 July 1937, Steinhaus entered two questions in the \emph{Scottish Book}
+[1, 2]. The first concerns the dilates $f(nx)$ of a single function of
+period one. Banach's theorem, recorded by Eidelheit, identifies their
+almost everywhere upper and lower limits with the essential bounds of $f$.
+The second question allows a different function at each index and asks
+whether both limits are still constant almost everywhere. Mazur and Orlicz
+[3, pp.~13--15] obtained a partial answer. They isolated one remaining case, which we treat in Section~4.
+
+Write $\T=\R/\Z$ and let $\lambda$ denote normalized Lebesgue measure.
+Here $1/n$ is a period if translation by $1/n$ preserves the function or set.
+We use positive indices. Lifting the functions to $\R$ gives the same
+almost everywhere assertions.
+
+\head{Theorem 1.}
+For bounded measurable $\ell,u\colon\T\to\R$, there are uniformly bounded
+Borel functions $f_n$ of period $1/n$ with
+\[
+  \liminf_{n\to\infty} f_n(x)=\ell(x),\qquad
+  \limsup_{n\to\infty} f_n(x)=u(x)\quad\text{a.e.}
+\]
+if and only if $\operatorname{ess\,sup}\ell\le\operatorname{ess\,inf}u$.
+One may take real trigonometric polynomials of least positive period $1/n$.
+
+\head{Example.}
+For any measurable $A\subset\T$, take $\ell=-\1_A$ and $u=\1_A$.
+If $0<\lambda(A)<1$, the same sequence disproves both assertions.
+If we only require Borel measurability, three values $-1,0,1$ suffice. The key is to
+cover $A$ repeatedly while most points outside $A$ are covered only finitely often.
+\newpage
+\sect{2}{A finite covering lemma}
+\head{Lemma 2.}
+Let $S$ be an infinite set of pairwise coprime integers greater than one.
+For any measurable $A\subset\T$ and $\varepsilon>0$, there is a finite
+$D\subset S$ and, for each $n\in D$, a set $E_n$ of period $1/n$ such that
+\[
+        \lambda\Big(A\mathbin{\triangle}\bigcup_{n\in D}E_n\Big)<\varepsilon .
+\]
+Each $E_n$ is a finite union of intervals, with arbitrary endpoint conventions.
+One can discard any finite subset of $S$ before starting.
+
+\head{Proof.}
+Approximate $A$ in measure by a finite union $H$ of closed arcs with
+$\lambda(A\triangle H)<\varepsilon/3$. Write $H_r$ for its open
+$r$-neighborhood. Choose a prime $q$ so large that
+\[
+  \lambda(H_{1/q}\setminus H)<\varepsilon/3,\qquad 1/q<\varepsilon/3.
+\]
+Let $T=\F_q^\times$, $V=\F_q^2$ and $I=V^T$. For each label
+$i=(i_t)_{t\in T}\in I$, choose a different $n_i\in S$.
+By the Chinese remainder theorem there are positive integers $a_i$ with
+\[
+  a_i\equiv 1\pmod{n_i},\qquad a_j\equiv0\pmod{n_i}\quad(j\ne i).
+\]
+Define digits $d_i$ and vector sums $g_t$ by
+\[
+  d_i(x)=\lfloor q\{a_i x\}\rfloor\in\F_q,\qquad
+  g_t(x)=\sum_{i\in I} d_i(x)i_t\in V .
+\]
+Here $\{\cdot\}$ denotes fractional part. For each $t$ choose $b_t\in V$ with
+$\lambda\{g_t=b_t\}\le q^{-2}$, by averaging over $V$. Hence
+$Z=\bigcup_{t\in T}\{g_t=b_t\}$ has measure at most $(q-1)/q^2$.
+
+Partition $H$ into cells and close each cell under its assigned translations.
+\[
+  F_i=\{x\in H:g_t(x)=b_t-t i_t\ \text{for all }t\in T\},\qquad
+  E_{n_i}=\bigcup_{m=0}^{n_i-1}(F_i+m/n_i).
+\]
+Each $x\in H$ has exactly one label, given by $i_t=(b_t-g_t(x))/t$. All digits
+are step functions with finitely many jumps, so the sets have the stated form.
+
+Take $x\in F_i$ and $y=x+m/n_i$. Only $d_i$ can change.
+If it stays fixed, $\{a_i y\}$ and $\{a_i x\}$ lie in the same interval
+of length $1/q$. Their difference is congruent to $y-x$ modulo one,
+so $y\in H_{1/q}$. Otherwise, put $t=d_i(y)-d_i(x)\ne0$. Then
+\[
+               g_t(y)=g_t(x)+t i_t=b_t .
+\]
+Thus $H\subseteq\bigcup_i E_{n_i}\subseteq H_{1/q}\cup Z$.
+All unwanted translates far from $H$ land in the same small set $Z$.
+The three error bounds give the claim.\qedend
+
+\head{A first consequence.}
+Apply the lemma repeatedly to $A$, using disjoint successive blocks
+with errors below $2^{-k}$ and empty sets at unused indices.
+Almost every $x$ lies in only finitely many symmetric differences.
+For such $x$, every sufficiently late block hits $x$ if $x\in A$, and
+none does if $x\notin A$. Thus $\limsup_n E_n=A$ modulo null sets.
+\newpage
+\sect{3}{Which cluster sets can occur?}
+Let $Y$ be a nonempty compact metric space. A field $K$ of nonempty compact
+subsets of $Y$ is measurable if $\{x:K(x)\cap O\ne\varnothing\}$ is measurable
+for every open $O\subseteq Y$. Write $C_f(x)$ for the set of subsequential
+limits of $(f_n(x))$. Such fields $C_f$ are measurable for Borel $f_n$.
+Indeed, an open set meets $C_f(x)$ precisely when some ball from a countable
+base, with closure in the open set, is visited infinitely often.
+
+\head{Theorem 3.}
+There are Borel maps $f_n\colon\T\to Y$ of period $1/n$ with
+$C_f(x)=K(x)$ almost everywhere if and only if some $c\in Y$ belongs
+to $K(x)$ almost everywhere. Given such a $c$, one may arrange that
+$f_n\to c$ in measure and $f_n\equiv c$ off any prescribed infinite set
+$S$ of pairwise coprime indices.
+
+\head{Necessity.}
+If $E_n$ has period $1/n$ and $D$ is a fixed measurable set, then
+\begin{equation}
+ \lambda(D\cap E_n)=\lambda(D)\lambda(E_n)+o(1).\tag{1}
+\end{equation}
+For an arc $D$, the error is at most $2/n$ by counting complete periods.
+Approximation by finite unions of arcs proves (1), uniformly in $E_n$.
+
+There is a $c\in Y$ for which every ball $B$ about $c$ satisfies
+$\limsup_n\lambda\{f_n\in B\}>0$. Otherwise finitely many balls whose
+preimage measures tend to zero would cover $Y$. If $c\notin C_f(x)$ on
+a set of positive measure, then for some $j$ there is a positive-measure
+set $D$ where $B(c,1/j)$ is visited only finitely often. For
+$E_n=\{f_n\in B(c,1/j)\}$, dominated convergence gives
+$\lambda(D\cap E_n)\to0$, contradicting (1).
+
+\head{Sufficiency.}
+Remove $1$ from $S$ and split the rest into two infinite sets.
+Reserve one for the constant $c$ and use the other for Lemma~2. At stage $k\ge1$
+choose a finite $1/k$-net $Y_k$ in $Y$ using open balls. For each $y\in Y_k$
+split the set
+\[
+       A_{k,y}=\{x:K(x)\cap B(y,1/k)\ne\varnothing\}
+\]
+by intersecting it with each of two complementary half-open semicircles. Approximate each piece by Lemma~2 with
+error less than $2^{-k}/(2|Y_k|)$. Use fresh indices, larger
+than all previously used indices. On each resulting $E_n$ set $f_n=y$,
+and use $c$ everywhere else, including all unused indices. Each index serves at most one net point,
+so different prescribed values never compete at the same index.
+
+The sum of the error measures at stage $k$ is at most $2^{-k}$.
+By Borel--Cantelli, for almost every $x$ all memberships are correct
+from some stage on. Fix such an $x$ with $c\in K(x)$. Every
+value used at $x$ in stage $k$ is then within $1/k$ of $K(x)$. Conversely,
+each $z\in K(x)$ has a net point $y$ within $1/k$, and $x\in A_{k,y}$
+forces a visit to $y$ at that stage. The exceptional set is independent of $z$, so $C_f(x)=K(x)$.
+
+For an index used on a semicircle $J$, we have $\lambda(E_n\setminus J)
+\le 2^{-k}$. By (1), $\lambda(E_n)/2\le 2^{-k}+2/n$,
+and $k$ tends to infinity along the used indices. This proves convergence in measure.\qedend
+\newpage
+\sect{4}{Consequences}
+\head{Proof of Theorem 1.}
+A bounded real sequence has its lower and upper limits as the endpoints
+of its cluster set. Apply Theorem~3 in a closed interval containing the ranges. Its common
+point lies between those endpoints almost everywhere. Conversely, choose a constant $c$ between
+$\operatorname{ess\,sup}\ell$ and $\operatorname{ess\,inf}u$.
+Apply Theorem~3 to $K(x)=\{\ell(x),c,u(x)\}$ in a compact interval $[a,b]$
+with $a<b$ containing all the values. Here $K$ is measurable by the open-set test. In the three-valued example use
+$Y=\{-1,0,1\}$ and $c=0$.
+
+For the polynomial assertion, write $f_n(x)=h_n(nx)$ with
+$h_n(t)=f_n(t/n)$ for $0\le t<1$. Take a Fej\'er mean of $h_n$
+with $L^1$ error less than $2^{-n-1}$. It takes values in $[a,b]$.
+Mix it with
+\[
+           (a+b)/2+((b-a)/2)\cos(2\pi t)
+\]
+using a positive weight small enough to keep the error below $2^{-n}$,
+avoiding the at most one weight that cancels the first Fourier coefficient.
+The resulting polynomial $P_n$ has least period one, since each period
+$\tau$ satisfies $e^{2\pi i\tau}=1$. Thus $P_n(nx)$ has least period $1/n$.
+Since $x\mapsto nx$ preserves measure,
+$\sum_n\|P_n(n\,\cdot)-f_n\|_1<\infty$. The differences tend to zero
+almost everywhere and the cluster sets are unchanged.\qedend
+
+\head{The remaining case of Mazur and Orlicz.}
+For any measurable $A\subseteq\T$, apply Theorem~3 with $Y=\{0,1\}$,
+$c=0$, and $K(x)=\{0,\1_A(x)\}$. With $E_n=\{f_n=1\}$ one has
+\[
+     \limsup_n E_n=A\quad\text{modulo null sets},\qquad \lambda(E_n)\to0 .
+\]
+If $0<\lambda(A)<1$, the first Borel--Cantelli lemma forces
+$\sum_n\lambda(E_n)=\infty$. The complements $G_n$ thus satisfy
+$\lambda(G_n)\to1$ and $\sum_n(1-\lambda(G_n))=\infty$, while
+$\lambda(\liminf G_n)=1-\lambda(A)$ lies strictly between zero and one.
+This disproves B of [3, pp.~13--14].
+
+\head{Which indices suffice?}
+Fix $S\subseteq\N$. Every measurable $A$ can be realized as above with
+$E_n=\varnothing$ for $n\notin S$ if and only if $S$ contains an infinite
+pairwise coprime subset. Theorem~3 gives sufficiency. If no such subset exists, greedily
+selecting pairwise coprime elements of $S\setminus\{1\}$ must stop.
+The prime factors of those selected form a finite set $P$ meeting the
+prime factors of every member of $S\setminus\{1\}$. Every point visited infinitely often is therefore visited infinitely often
+along multiples of some fixed $p\in P$. Thus
+\[
+    \limsup_n E_n=\bigcup_{p\in P}\ \limsup_{\substack{n\to\infty\\p\mid n}}E_n.
+\]
+Each term on the right has period $1/p$. Choose a positive-length arc $J$
+shorter than every $1/p$. Since $J\cap(J+1/p)=\varnothing$, each term contained
+in $J$ modulo null sets is null. Thus the union cannot realize $J$, even if $P=\varnothing$.\qedend
+
+\head{A contrast with Baire category.}
+For the example of Section~1 with $\lambda(A)>0$, take $[a,b]=[-1,1]$.
+The polynomials have upper and lower limits $1$ and $-1$ on a residual set. Indeed, for
+each $r<1$ the open sets $\{P_n(n\,\cdot)>r\}$ are nonempty for arbitrarily large
+$n$. Periodicity makes each tail union dense. Intersect over all tails
+and rational $r<1$, then repeat with $-P_n$.
+\newpage
+\sect{5}{A three-valued counterexample verified in Lean}
+The Lean proof uses a special case of the covering argument. On the real line put
+\[
+          H=[9/20,11/20],\qquad J=[0,1/10].
+\]
+Every point of $H$ has distance at least $7/20>1/3$ from $J$ modulo one.
+Thus the digit argument of Lemma~2 works with $q=3$ at every stage,
+provided we only count unwanted visits in $J$.
+
+\head{One sign.}
+Split the primes into two infinite sets. For the first set, in block
+$k=0,1,\ldots$, take $V=\F_3^{\,k+7}$ and $I=V\times V$.
+Assign distinct primes $p_i\ge k$ within the block. Choose the frequencies and digits as in Lemma~2 and write
+\[
+    g(x)=\sum_{i\in I}d_i(x)i_1,\qquad h(x)=\sum_{i\in I}d_i(x)i_2.
+\]
+Choose $u,v\in V$ so that each
+of $J\cap\{g=u\}$ and $J\cap\{h=v\}$ has measure at most $2^{-(k+7)}$.
+This follows by averaging over the $3^{k+7}$ labels in $V$.
+
+For $i=(i_1,i_2)$ use the cell
+\[
+     F_i=\{x\in H:g(x)=u-i_1,\ h(x)=v+i_2\}
+\]
+and all its translates by integer multiples of $1/p_i$.
+A translate from $H$ to $J$ changes digit $i$ by $1$ or $-1$ modulo three.
+The landing point therefore has $g=u$ or $h=v$.
+The total exceptional measure in $J$ for this sign is at most
+\[
+               2\sum_{k=0}^\infty 2^{-(k+7)}=1/32<1/20 .
+\]
+
+\head{Both signs.}
+Take the union at each index if a prime recurs in different blocks.
+Use value $1$ on these periodic sets and repeat with value $-1$ on
+the second set of primes. Use zero elsewhere. Since block $k$ covers $H$ at indices at least $k$, every point of $H$ sees both
+signs at arbitrarily large indices. The two exceptional sets together
+have measure less than $\lambda(J)=1/10$. On the rest of $J$ all terms vanish.
+
+\head{Formal scope.}
+The file \href{\project/blob/main/Steinhaus162.lean}{\texttt{Steinhaus162.lean}}
+proves failure of both constancy assertions for one Borel sequence and deduces
+the negation of the general assertion in [4]. Sections 2--4 give the further results on paper.
+
+\medskip
+\phantomsection\addcontentsline{toc}{section}{References}\noindent{\large\bfseries\color{ink}References}\par
+{\small\setlength{\parskip}{3.4pt}
+\refitem{[1]}{S. Ulam (ed.), \emph{The Scottish Book}, Los Alamos report LA-6832,
+1977, \href{https://www.osti.gov/servlets/purl/7218289\#page=51}{pp.~45--46, Problem 162 and addendum}.}
+\refitem{[2]}{R. D. Mauldin (ed.), \href{https://doi.org/10.1007/978-3-319-22897-6}{\emph{The Scottish Book}},
+2nd ed., Birkh\"auser, 2015, pp.~258--259.}
+\refitem{[3]}{S. Mazur and W. Orlicz,
+\href{https://doi.org/10.4064/sm-9-1-1-16}{Sur quelques propri\'et\'es de fonctions p\'eriodiques et presque-p\'eriodiques},
+\emph{Studia Math.} \textbf{9} (1940), 1--16.}
+\refitem{[4]}{Functor Foundation, \href{https://github.com/Functor-Foundation/scottish-book/blob/3b3f0b51282389a4199d029e2d7769605f7503fe/FormalConjectures/ScottishBook/162.lean\#L106-L121}{\emph{The Scottish Book}, Problem 162, Lean statement of the second question}, revision \texttt{3b3f0b51}.}
+}
+\end{document}
